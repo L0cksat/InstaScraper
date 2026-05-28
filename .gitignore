@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 profile_dir/
 test_images/
+.env

@@ -5,6 +5,10 @@ import instaloader
 from instagram_services import process_post
 from markdown_service import build_markdown
 from storage_service import save_markdown, create_output_dirs
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 
 def login(l, login_user, password):
@@ -23,8 +27,9 @@ def login(l, login_user, password):
 
 def main():
     username = input("Please enter username to search:").strip()
-    login_user = "nickyjdg"
-    password = "5t3Wd(bDJd)ZmEC"
+    login_user = os.getenv("LOGIN_USER")
+    password = os.getenv("LOGIN_PASSWORD")
+    threshold = float(os.getenv("OCR_THRESHOLD", "0.6"))
     try:
         post_number = int(input("Enter the post number you want to obtain: "))
     except ValueError:
@@ -86,7 +91,7 @@ def main():
         except Exception as e:
             print(f"An error ocurred processing the post, {e}")
 
-        markdown_content = build_markdown(username, posts_data)
+        markdown_content = build_markdown(username, posts_data, threshold)
         markdown_path = profile_dir / f"{username}_post_{post_number}.md"
         save_markdown(markdown_content, markdown_path)
         print(f"Markdown saved: {markdown_path}")

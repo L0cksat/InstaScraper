@@ -1,8 +1,8 @@
+from pathlib import Path
 
 
-
-def build_markdown(username, posts_data):
-    lines = [f"# Perfil: {username}", ""]
+def build_markdown(username, posts_data, threshold):
+    lines = [f"# Profile: {username}", ""]
 
     for post_index, post in enumerate(posts_data, start=1):
         lines.append(f"## Post {post_index}")
@@ -21,11 +21,16 @@ def build_markdown(username, posts_data):
         else:
             for image_index, image_data in enumerate(post["images"], start=1):
                 lines.append(f"### Images {image_index}")
-                lines.append(f"- Ruta: {image_data['image_path']}")
+                lines.append(f"- Route: {image_data['image_path']}")
                 lines.append("")
-                lines.append("#### Text detected")
-                lines.append(image_data["ocr_text"] or "No text has been detected.")
-                lines.append("")
+                if is_text_scrambled(image_data["ocr_text"], threshold):
+                    filename = Path(image_data["image_path"]).name
+                    lines.append(f"![Image {image_index}](../images/{filename})")
+                    lines.append("")
+                else:
+                    lines.append("#### Text detected")
+                    lines.append(image_data["ocr_text"] or "No text has been detected.")
+                    lines.append("")
 
         combined_text = "\n\n".join(
             image["ocr_text"]
@@ -41,5 +46,17 @@ def build_markdown(username, posts_data):
 
     return "\n".join(lines)
 
-
+def is_text_scrambled(combined_text, threshold):
+    text_stripped = combined_text.strip()
+    letter_count = sum(1 for char in text_stripped if char.isalpha())
+    total_length = len(text_stripped)
+    if not text_stripped:
+        return True
+    ratio = letter_count / total_length
+    if ratio > threshold:
+        return False
+    elif ratio == 0:
+        return True
+    else:
+        return True
    
