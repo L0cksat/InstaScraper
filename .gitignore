@@ -1,0 +1,7 @@
+results/
+venv/
+session-*
+__pycache__/
+*.pyc
+profile_dir/
+test_images/
