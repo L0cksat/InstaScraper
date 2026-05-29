@@ -1,5 +1,9 @@
 # InstaScraper
 
+<p align="center">
+  <img src="images/instascraper_logo.png" alt="InstaScraper Logo" width="400">
+</p>
+
 Instagram scraper that downloads posts from a target profile and generates markdown output with embedded images and OCR-extracted text.
 
 ## Features
