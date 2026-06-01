@@ -8,5 +8,24 @@
 <body>
     <h1>This is the Insta Scraper - Search and Scrape page.</h1>
     <p>There we will insert the form with inputs to be able to search and scrape.</p>
+
+    <form action="/scraping" method="post">
+        <fieldset>
+            <legend>Account and post details</legend>
+            <label for="account">Account:</label>
+        <input type="text" name="account" id="account" placeholder="Enter the account name here...">
+        <legend>Post range</legend>
+        <label for="post_from">From post</label>
+        <input type="number" name="post_from" id="post_from" placeholder="Start post number...">
+        <label for="post_to">To post</label>
+        <input type="number" name="post_to" id="post_to" placeholder="End post number...">
+        </fieldset>
+        <button type="submit">
+            Search
+        </button>
+        <button type="reset">
+            Reset fields
+        </button>
+    </form>
 </body>
 </html>

@@ -6,6 +6,10 @@
 
 Instagram scraper that downloads posts from a target profile and generates markdown output with embedded images and OCR-extracted text.
 
+> **Legal Disclaimer**
+>
+> This tool is intended for **educational, archival, and study purposes only**. Users are solely responsible for ensuring their use of this tool complies with Instagram's Terms of Service and all applicable laws in their jurisdiction. The downloaded content remains the property of its respective creators and rights holders. The author assumes **no liability** for any misuse, copyright infringement, or legal consequences arising from the use of this software.
+
 ## Features
 
 - Login with session persistence (avoids repeated 2FA prompts)
