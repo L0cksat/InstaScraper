@@ -4,3 +4,4 @@ pytesseract
 instaloader
 python-dotenv
 flask
+markdown

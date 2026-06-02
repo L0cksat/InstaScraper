@@ -1,12 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Insta Scraper - Home</title>
-  </head>
-  <body>
-    <h1>This is the Insta Scraper Homepage.</h1>
+{% extends "base.html" %} {% block title %}InstaScraper - Home {% endblock %} {%
+block content %}
+  <div class="text-center algin-content prose max-w-none">
+    <h1 class="mt-5">Insta Scraper</h1>
+    <div>
+      <img class="w-full max-w-xl mx-auto" src={{ url_for('static', filename='instascraper_logo.png') }} alt="Insta Scraper logo with a camera and a brush scraping markdown to text">
+    </div>
     <p>Here we will insert the app's logo and a button.</p>
-  </body>
-</html>
+    <a href="/scraping"><button class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-[#8863b0]">Start scraping</button></a>
+  </div>
+{% endblock %}

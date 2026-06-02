@@ -1,31 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Insta Scraper - Search</title>
-</head>
-<body>
-    <h1>This is the Insta Scraper - Search and Scrape page.</h1>
-    <p>There we will insert the form with inputs to be able to search and scrape.</p>
+{% extends "base.html" %} {% block title %}InstaScraper - Search {% endblock %}
+{% block content %}
+<div class="flex justify-center mt-[100px]">
+    <a href="/home">
+  <button class="bg-[#fcdfb1] text-black px-4 py-2 rounded hover:bg-[#ada17d]">
+    &larr; Back
+  </button>
+</a>
+</div>
 
-    <form action="/scraping" method="post">
-        <fieldset>
-            <legend>Account and post details</legend>
-            <label for="account">Account:</label>
-        <input type="text" name="account" id="account" placeholder="Enter the account name here...">
-        <legend>Post range</legend>
-        <label for="post_from">From post</label>
-        <input type="number" name="post_from" id="post_from" placeholder="Start post number...">
-        <label for="post_to">To post</label>
-        <input type="number" name="post_to" id="post_to" placeholder="End post number...">
-        </fieldset>
-        <button type="submit">
-            Search
-        </button>
-        <button type="reset">
-            Reset fields
-        </button>
-    </form>
-</body>
-</html>
+<form
+  action="/scraping"
+  method="post"
+  class="max-w-md mx-auto mt-[150px] p-6 bg-white rounded-lg shadow-md"
+>
+  <fieldset class="text-lg font-semibold mb-4">
+    <legend class="text-lg font-semibold mb-4">Account and post details</legend>
+    <label for="account" class="block text-sm font-medium text-gray-700"
+      >Account:</label
+    >
+    <input
+      class="w-full px-3 py-2 border border-gray-300 rounded-md mb-4"
+      type="text"
+      name="account"
+      id="account"
+      placeholder="Enter the account name here..."
+    />
+    <legend class="text-lg font-semibold mb-4">Post range</legend>
+    <label for="post_from" class="block text-sm font-medium text-gray-700"
+      >From post</label
+    >
+    <input
+      class="w-full px-3 py-2 border border-gray-300 rounded-md"
+      type="number"
+      name="post_from"
+      id="post_from"
+      placeholder="Start post number..."
+    />
+    <label for="post_to" class="block text-sm font-medium text-gray-700"
+      >To post</label
+    >
+    <input
+      class="w-full px-3 py-2 border border-gray-300 rounded-md"
+      type="number"
+      name="post_to"
+      id="post_to"
+      placeholder="End post number..."
+    />
+  </fieldset>
+  <button
+    type="submit"
+    class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-[#8863b0]"
+  >
+    Search
+  </button>
+  <button
+    type="reset"
+    class="bg-indigo-500 text-white px-4 py-2 rounded hover:bg-[#cb6c9c]"
+  >
+    Reset fields
+  </button>
+</form>
+{% endblock %}

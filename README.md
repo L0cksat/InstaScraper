@@ -50,28 +50,52 @@ cp .env.example .env
 
 ## Usage
 
+### CLI
+
 ```bash
 python main.py
 ```
 
 You will be prompted for:
 1. A username to search
-2. The post number to retrieve
+2. The start post number
+3. The end post number
 
 Credentials and 2FA are handled on first run; subsequent runs reuse the saved session.
 
-Output is saved as `results/{username}/{username}_post_{post_number}.md` with images in `results/images/`.
+Output is printed to the console as markdown.
+
+### Web GUI
+
+```bash
+python app.py
+```
+
+Open `http://127.0.0.1:5000/home` in your browser.
+1. Navigate to the **Search** page
+2. Enter an Instagram username and a post range (from/to)
+3. Click **Search** to scrape
+4. Preview the result as rendered HTML
+5. Click **Download** to save the raw markdown file
 
 ## Project Structure
 
 ```
-├── main.py                  # Entry point — auth, API calls, orchestration
+├── app.py                   # Flask web GUI — routes, post processing, image serving
+├── main.py                  # CLI entry point + post_processor() reusable function
 ├── instagram_services.py    # Post processing, image download
 ├── markdown_service.py      # Markdown generation with image embedding
 ├── storage_service.py       # File and directory management
 ├── ocr_service.py           # OCR text extraction from images
+├── templates/               # Flask Jinja2 templates (base, home, scraping, result)
+│   ├── base.html
+│   ├── home.html
+│   ├── scraping.html
+│   └── result.html
+├── static/                  # Static assets (logo, etc.)
 ├── tests/                   # Scratch scripts used during development
 ├── results/                 # Generated output (gitignored)
+├── images/                  # Source images (logo, etc.)
 ├── .env                     # Credentials and configuration (gitignored)
 └── .gitignore
 ```
@@ -87,12 +111,16 @@ Output is saved as `results/{username}/{username}_post_{post_number}.md` with im
 │   └── 🐍 test_search.py
 ├── ⚙️ .gitignore
 ├── 📝 README.md
+├── 🐍 app.py
 ├── 🐍 instagram_services.py
 ├── 🐍 main.py
 ├── 🐍 markdown_service.py
 ├── 🐍 ocr_service.py
 ├── 📄 requirements.txt
-└── 🐍 storage_service.py
+├── 🐍 storage_service.py
+├── 📁 static
+├── 📁 templates
+└── 📁 images
 ```
 
 ---
@@ -117,7 +145,9 @@ Output is saved as `results/{username}/{username}_post_{post_number}.md` with im
 - [x] Core CLI scraper with login, post targeting, OCR, and markdown output
 - [x] Scrambled text detection — automatic image embedding when OCR quality is low
 - [x] Configurable OCR threshold via environment variable
-- [ ] GUI interface for easier interaction
+- [x] Flask GUI with Tailwind CSS — form input, result preview, markdown download
+- [x] Post range support (from-to) instead of single post
+- [x] Markdown-to-HTML conversion for browser preview
 - [ ] Additional features TBD
 
 ## License
