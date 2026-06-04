@@ -14,6 +14,12 @@ def download_image(image_url, destination_path):
         f.write(response.content)
     return destination_path
 
+'''
+process_post():
+Process an Instagram post into structured data.
+Handles GraphImage (single image) and GraphSidecar (slideshow) — downloads each image,
+runs OCR on it, and returns a dict with date, url, caption, and image data.
+'''
 def process_post(post, images_dir):
     images_dir = Path(images_dir)
     post_data = {
@@ -51,7 +57,7 @@ def process_post(post, images_dir):
                 "image_path": str(image_path),
                 "ocr_text": ocr_text
             })
-        return post_data
+    return post_data
 
 
 

@@ -1,6 +1,6 @@
 from flask import Flask, redirect, url_for, send_from_directory, Response
 from flask import render_template
-from flask import request
+from flask import request, flash
 from main import post_processor
 from dotenv import load_dotenv
 from markdown import markdown
@@ -10,6 +10,7 @@ load_dotenv()
 
 
 app = Flask(__name__)
+app.secret_key = os.urandom(24).hex()
 
 @app.route("/home")
 def home():
@@ -24,10 +25,17 @@ def scraping():
         account = request.form['account']
         post_from = request.form['post_from']
         post_to = request.form['post_to']
-        latest_result= post_processor(account, int(post_from), int(post_to), threshold, base_output_dir)
-        app.config['latest_result'] = latest_result
-        app.config['latest_account'] = account
-        return redirect(url_for('result'))
+        username = request.form['username']
+        password = request.form['password']
+        two_factor_code = request.form['two_factor_code']
+        try:
+            latest_result= post_processor(account, int(post_from), int(post_to), threshold, base_output_dir, username, password, two_factor_code)
+            app.config['latest_result'] = latest_result
+            app.config['latest_account'] = account
+            return redirect(url_for('result'))
+        except ValueError as e:
+            flash(str(e))
+            return redirect(url_for('scraping'))
     else:
         return render_template("scraping.html")
 
@@ -46,7 +54,7 @@ def serve_image(filename):
 
 @app.route("/download")
 def download_file():
-    account = request.form['latest_account']
+    account = app.config['latest_account']
     filename = f"{account}_result.md"
     result = app.config['latest_result']
     if result is not None:
@@ -54,7 +62,7 @@ def download_file():
         return Response(
             download_content,
             mimetype="text/markdown",
-            headers={"Content-Disposition": f"attachment; filename={filename}.md"}
+            headers={"Content-Disposition": f"attachment; filename={filename}"}
         )
     else:
         return redirect(url_for("scraping"))

@@ -11,22 +11,25 @@ load_dotenv()
 
 
 
-def login(l, login_user, password):
+def login(l, login_user, password, code=None):
     try:
         l.login(login_user, password)
     except instaloader.TwoFactorAuthRequiredException:
-        print("2FA required.")
-        if len(sys.argv) > 1:
-            code = sys.argv[1]
-        else:
-            code = input("Enter 2FA code: ").strip()
+        if code is None:
+            print("2FA required.")
+            if len(sys.argv) > 1:
+                code = sys.argv[1]
+            else:
+                code = input("Enter 2FA code: ").strip()
         l.two_factor_login(code)
     l.save_session_to_file()
     print("Session saved as:", l.test_login())
 
-def get_instaloader():
-    login_user = os.getenv("LOGIN_USER")
-    password = os.getenv("LOGIN_PASSWORD")
+def get_instaloader(login_user=None, password=None, code=None):
+    if login_user is None:
+        login_user = os.getenv("LOGIN_USER")
+    if password is None:
+        password = os.getenv("LOGIN_PASSWORD")
     L = instaloader.Instaloader()
     L.context.user_agent = (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -44,14 +47,14 @@ def get_instaloader():
         print("No saved session, logging in...")
 
     if not logged_in:
-        login(L, login_user, password)
+        login(L, login_user, password, code)
     
     return L
 
 
-def post_processor(username, post_start, post_end, threshold, base_output_dir):
+def post_processor(username, post_start, post_end, threshold, base_output_dir, login_user=None, login_password=None, code=None):
     try:
-        L = get_instaloader()
+        L = get_instaloader(login_user, login_password, code)
         session = L.context._session
         search = session.get(f"https://www.instagram.com/web/search/topsearch/?query={username}", headers={"User-Agent": L.context.user_agent})
         if search.status_code  == 200:
@@ -61,13 +64,17 @@ def post_processor(username, post_start, post_end, threshold, base_output_dir):
                 user = users[0]["user"]
                 pk = user["pk"]
                 resp = session.get(f"https://i.instagram.com/api/v1/feed/user/{pk}", headers= L.context.iphone_headers)
-                items = resp.json()["items"]
+                data = resp.json()
+                items = data["items"]
+                while data.get("more_available") and len(items) < post_end:
+                    max_id = data["next_max_id"]
+                    resp = session.get(f"https://i.instagram.com/api/v1/feed/user/{pk}?max_id={max_id}", headers=L.context.iphone_headers)
+                    data = resp.json()
+                    items.extend(data["items"])
             else:
-                print("iPhone API request failed.")
-                return
+                raise ValueError("No users found for this account.")
         else:
-            print(f"General error: {search.status_code}")
-            return
+            raise ValueError(f"Search API returned status {search.status_code}")
 
         _, images_dir = create_output_dirs(base_output_dir, username)
 
@@ -76,8 +83,7 @@ def post_processor(username, post_start, post_end, threshold, base_output_dir):
         total_post = post_end
 
         if total_post > len(items):
-            print("Error, post does not exist.")
-            return
+            raise ValueError(f"Post {post_end} does not exist. Only {len(items)} posts available.")
         
         for i in range(post_start, post_end + 1):
             target_item = items[i -1]
@@ -94,6 +100,7 @@ def post_processor(username, post_start, post_end, threshold, base_output_dir):
         return markdown_content
     except Exception as e:
         print(f"General Error: {e}")
+        raise
     
 
 def main():
@@ -111,8 +118,11 @@ def main():
         return
     base_output_dir = "results"
 
-    result = post_processor(username, post_start, post_end, threshold, base_output_dir)
-    print(result)
+    try:
+        result = post_processor(username, post_start, post_end, threshold, base_output_dir)
+        print(result)
+    except ValueError as e:
+        print(f"Error: {e}")
 
 if __name__ == "__main__":
     main()
