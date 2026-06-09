@@ -10,6 +10,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+'''
+Attempt to log in with the given credentials.
+If 2FA is required, uses the provided code (or prompts for one) to complete login.
+Saves the session file on success.
+'''
 
 def login(l, login_user, password, code=None):
     try:
@@ -24,6 +29,12 @@ def login(l, login_user, password, code=None):
         l.two_factor_login(code)
     l.save_session_to_file()
     print("Session saved as:", l.test_login())
+
+'''
+Set up and return an Instaloader instance with auth context.
+Falls back to .env for missing credentials. Tries to load a saved session first,
+and if none exists, logs in via login() and saves the session.
+'''
 
 def get_instaloader(login_user=None, password=None, code=None):
     if login_user is None:
@@ -51,6 +62,12 @@ def get_instaloader(login_user=None, password=None, code=None):
     
     return L
 
+'''
+Core orchestrator: finds the target user's PK via Instagram's web search API,
+then fetches their feed using the iPhone API (workaround for instaloader's broken
+doc_id queries). Paginates until the requested post range is covered. Processes
+each post through process_post(), then builds and returns the final markdown via build_markdown().
+'''
 
 def post_processor(username, post_start, post_end, threshold, base_output_dir, login_user=None, login_password=None, code=None):
     try:
@@ -101,7 +118,12 @@ def post_processor(username, post_start, post_end, threshold, base_output_dir, l
     except Exception as e:
         print(f"General Error: {e}")
         raise
-    
+
+'''
+CLI entry point. Prompts the user for a target username and post range,
+loads the OCR threshold from .env, then calls post_processor() and prints
+the resulting markdown.
+'''
 
 def main():
     username = input("Please enter username to search:").strip()
@@ -124,5 +146,8 @@ def main():
     except ValueError as e:
         print(f"Error: {e}")
 
+'''
+Run main() only when executed directly (not when imported).
+'''
 if __name__ == "__main__":
     main()

@@ -1,6 +1,12 @@
 from pathlib import Path
 
 
+'''
+Build the final markdown string from the extracted post data.
+Iterates over posts and their images — if OCR text is garbled (is_text_scrambled),
+embeds the image directly; otherwise displays the cleaned OCR text.
+
+'''
 def build_markdown(username, posts_data, threshold):
     lines = [f"# Profile: {username}", ""]
 

@@ -6,3 +6,5 @@ __pycache__/
 profile_dir/
 test_images/
 .env
+build/
+*.spec

@@ -1,5 +1,10 @@
 from pathlib import Path
 
+'''
+Create the parent directory if needed, write the content to a markdown file,
+and return the output path.
+'''
+
 def save_markdown(content, output_path):
     try:
         output_path = Path(output_path)

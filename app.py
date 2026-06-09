@@ -5,12 +5,29 @@ from main import post_processor
 from dotenv import load_dotenv
 from markdown import markdown
 import os
+import sys
 
 load_dotenv()
 
+'''
+Flask web server for the Instagram scraper GUI.
+Routes:
+  /home          — Landing page with branding and "Start scraping" button
+  /scraping      — Form to enter login creds, target account, and post range
+  /result        — Displays the scraped markdown rendered as HTML
+  /images/<path> — Serves downloaded images for inline display
+  /download      — Returns the raw markdown as a downloadable file
+'''
 
-app = Flask(__name__)
+if getattr(sys, 'frozen', False):
+    template_folder = os.path.join(sys._MEIPASS, 'templates')
+    app = Flask(__name__, template_folder=template_folder)
+else:
+    app = Flask(__name__)
+
+
 app.secret_key = os.urandom(24).hex()
+
 
 @app.route("/home")
 def home():
