@@ -5,3 +5,4 @@ instaloader
 python-dotenv
 flask
 markdown
+pyinstaller
