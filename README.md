@@ -4,6 +4,12 @@
   <img src="static/instascraper_logo.png" alt="InstaScraper Logo" width="400">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/L0cksat/InstaScraper" alt="GitHub Release">
+  <img src="https://img.shields.io/github/license/L0cksat/InstaScraper" alt="License">
+  <img src="https://img.shields.io/badge/python-3.8%2B-blue" alt="Python Version">
+</p>
+
 Instagram scraper that downloads posts from a target profile and generates markdown output with embedded images and OCR-extracted text.
 
 > **Legal Disclaimer**
